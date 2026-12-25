@@ -2,7 +2,7 @@ manifestVersion: 1
 id: mia-closet
 category: files
 name: Mia Closet
-version: "0.1.0"
+version: "0.1.1"
 tagline: Гардероб Мии для двух родителей
 description: >-
   Семейный каталог с фото, размерами, замерами роста и списком покупок.
@@ -12,7 +12,7 @@ website: https://umbrel.com
 dependencies: []
 repo: ""
 support: ""
-port: 48791
+port: 8792
 gallery: []
 path: ""
 defaultUsername: ""
