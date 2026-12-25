@@ -13,8 +13,6 @@ services:
   server:
     image: node:24-bookworm-slim
     restart: unless-stopped
-    environment:
-      SETUP: "${APP_PASSWORD}"
     volumes:
       - "${APP_DATA_DIR}/data:/data"
     command: """+json.dumps(['node','-e',js])+'\n')

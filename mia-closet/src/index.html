@@ -1,11 +1,28 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel=manifest href=/manifest.webmanifest><link rel=apple-touch-icon href=/icon.png><title>Гардероб Мии</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:760px;background:#f7f7f9;color:#161719;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px 124px}h1{font-size:32px;letter-spacing:-1.3px;margin:18px 0}h2{font-size:21px;letter-spacing:-.6px}button,a,input,select,textarea{font:inherit;color:#006963;background:none;border:0;text-decoration:none;padding:11px 5px;cursor:pointer}button:active{opacity:.55}input,select,textarea{color:inherit;min-width:0;width:100%;background:white;border-radius:12px}select{text-overflow:ellipsis}section,article,.card{background:white;border-radius:19px;padding:14px;margin:14px 0;box-shadow:0 2px 8px #1111}header,label,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}label{border-bottom:1px solid #eee;min-height:50px}label>*{max-width:66%;text-align:right}label:last-child{border:0}.main,nav .add,.active{background:#006963;color:white;border-radius:14px}.main{width:100%;padding:15px;font-weight:600}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fffffff5;border-top:1px solid #ddd;padding:8px 12px calc(9px + env(safe-area-inset-bottom))}nav button{color:#444;font-size:11px;flex:1;padding:3px}nav svg{display:block;width:25px;height:25px;margin:0 auto 4px}nav .add{font-size:32px;flex:0 0 49px;border-radius:100%;height:49px}.on{color:#006963;font-weight:bold}.chips{display:flex;overflow:auto;gap:4px;margin:10px 0;scrollbar-width:none}.chips button{white-space:nowrap;font-size:14px;padding:10px 13px;border-radius:15px}.chips button:not(.active){background:#eaeaec;color:#333}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(43%,158px),1fr));gap:11px}article{margin:0;cursor:pointer;padding:10px;overflow-wrap:anywhere}img,.blank{width:100%;height:clamp(128px,38vw,204px);object-fit:contain;display:grid;place-items:center;color:#8aa;font-size:36px}.hero{height:31vh}b{display:block;margin:7px 0}small,p{color:#666;line-height:1.45}em{font:600 13px Arial;padding:5px 9px;border-radius:15px;display:inline-block}#drop{border:2px dashed #aed0cb;border-radius:16px;text-align:center;padding:20px;color:#006963}#drop:empty:after{content:'＋ Перетащите фото сюда';line-height:92px}#msg{position:fixed;top:10%;left:5%;width:90%;background:#27272c;color:white;border-radius:16px;padding:16px;z-index:5}#msg:empty{display:none}dialog{border:none;border-radius:18px;width:min(94%,450px)}dialog::backdrop{background:#0005}strong{overflow-wrap:anywhere;text-align:right}form{margin:0}
+*{box-sizing:border-box}body{margin:auto;max-width:760px;background:#ffffff;color:#161719;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px 124px}h1{font-size:32px;letter-spacing:-1.3px;margin:18px 0}h2{font-size:21px;letter-spacing:-.6px}button,a,input,select,textarea{font:inherit;color:#006963;background:none;border:0;text-decoration:none;padding:11px 5px;cursor:pointer}button:active{opacity:.55}input,select,textarea{color:inherit;min-width:0;width:100%;background:white;border-radius:12px}select{text-overflow:ellipsis}section,article,.card{background:white;border-radius:19px;padding:14px;margin:14px 0;box-shadow:0 2px 8px #1111}header,label,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}label{border-bottom:1px solid #eee;min-height:50px}label>*{max-width:66%;text-align:right}label:last-child{border:0}.main,nav .add,.active{background:#006963;color:white;border-radius:14px}.main{width:100%;padding:15px;font-weight:600}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fffffff5;border-top:1px solid #ddd;padding:8px 12px calc(9px + env(safe-area-inset-bottom))}nav button{color:#444;font-size:11px;flex:1;padding:3px}nav svg{display:block;width:25px;height:25px;margin:0 auto 4px}nav .add{font-size:32px;flex:0 0 49px;border-radius:100%;height:49px}.on{color:#006963;font-weight:bold}.chips{display:flex;overflow:auto;gap:4px;margin:10px 0;scrollbar-width:none}.chips button{white-space:nowrap;font-size:14px;padding:10px 13px;border-radius:15px}.chips button:not(.active){background:#eaeaec;color:#333}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(43%,158px),1fr));gap:11px}article{margin:0;cursor:pointer;padding:10px;overflow-wrap:anywhere}img,.blank{width:100%;height:clamp(128px,38vw,204px);object-fit:contain;display:grid;place-items:center;color:#8aa;font-size:36px}.hero{height:31vh}b{display:block;margin:7px 0}small,p{color:#666;line-height:1.45}em{font:600 13px Arial;padding:5px 9px;border-radius:15px;display:inline-block}#drop{border:2px dashed #aed0cb;border-radius:16px;text-align:center;padding:20px;color:#006963}#drop:empty:after{content:'＋ Перетащите фото сюда';line-height:92px}#msg{position:fixed;top:10%;left:5%;width:90%;background:#27272c;color:white;border-radius:16px;padding:16px;z-index:5}#msg:empty{display:none}dialog{border:none;border-radius:18px;width:min(94%,450px)}dialog::backdrop{background:#0005}strong{overflow-wrap:anywhere;text-align:right}form{margin:0}
+</style><style>
+body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.3px;padding-inline:5%;padding-bottom:135px}
+@media(min-width:700px){body{padding-inline:24px}}
+button,a{color:#111;font-weight:550}h1{font-size:clamp(26px,7vw,34px);letter-spacing:-1.35px}h2{font-size:22px;letter-spacing:-.85px;margin:26px 0 14px}
+.main,.active,nav .add{border-radius:40px;background:#101010;color:white}nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(92%,500px);border:1px solid #e6e5e3;border-radius:48px;box-shadow:0 6px 24px #29180818;padding:8px;background:#ffffffec;backdrop-filter:blur(20px)}nav button{color:#797979}.on{color:black}nav .add{flex:0 0 54px;height:54px}
+section,dialog{background:#f7f7f7;box-shadow:none;border-radius:24px}input,select,textarea{background:#f6f6f6}section input,section textarea,section select{background:transparent}
+.circle{width:45px;height:45px;background:#f6f6f6;border-radius:50%;display:grid;place-items:center}
+.banner{background:linear-gradient(110deg,#f6f3ef,#e8dfd3);height:178px;border-radius:26px;display:flex;align-items:center;padding:20px;overflow:hidden;position:relative;isolation:isolate}
+.banner small{font-size:11px;letter-spacing:1.6px;font-weight:650}.banner h1{font-size:38px;margin:5px 0 15px}.banner button{font-size:13px;padding:12px 16px}
+.deck{position:absolute;width:48%;right:0;height:100%;display:grid;place-items:center;z-index:-1}
+.deck img{position:absolute;width:57%;max-width:108px;height:73%;border:5px solid white;background:#fcfcfc;box-shadow:0 5px 16px #301b112b;border-radius:13px;transform:rotate(7deg)}
+.deck img:nth-child(2){transform:translate(-29%,5%) rotate(-12deg);z-index:-1}.deck img:nth-child(3){transform:translate(29%,5%) rotate(18deg);z-index:-2}
+.mono{font:italic 180px Georgia;color:#c1aa91;transform:rotate(9deg)}
+.counts,.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.counts button,.cats button{background:#f6f6f6;border-radius:16px;display:flex;align-items:center;gap:6px;padding:15px 11px;font-size:14px}.counts strong,.cats small{margin-left:auto}.counts i{width:8px;height:8px;background:#6c9778;border-radius:50%}.counts button:nth-child(2) i{background:#c16852}.counts button:nth-child(3) i{background:#7c94c1}.counts button:nth-child(4) i{background:#ba8f52}
+.rail{display:flex;gap:12px;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.rail article{flex:0 0 min(44%,175px);scroll-snap-align:start}
+article{box-shadow:none;padding:0 0 10px}.tile{background:#f6f5f4;position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:20px;overflow:hidden}.tile img{position:absolute;height:100%;padding:7%;mix-blend-mode:multiply}.tile span:not(:empty){position:absolute;right:9px;bottom:9px;padding:5px 10px;font-size:13px;font-weight:650;border-radius:16px;background:#fffe;max-width:90%}article small{display:block;font-size:12px;margin-top:6px}em{font-size:12px;font-weight:500;letter-spacing:0}#drop{background:#fff;border:1px dashed #bbb;color:#333;border-radius:20px}.hero{background:#f8f7f5;border-radius:26px}dialog button{display:block;width:100%;border-bottom:1px solid #eee}
 </style>
+
 <main></main><dialog></dialog><div id=msg role=alert></div>
 <script>
 const $=q=>document.querySelector(q),D=$('dialog'),M=$('main'),E=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const S=['Впору','Впритык','Мало','На вырост','Примерить','Архив','Купить','Корзина'],C=['Верхняя одежда','Платья','Верх','Низ','Обувь','Бельё','Аксессуары','Другое'],Y=['Все сезоны','Зима','Весна','Лето','Осень','Демисезон']
+const S=['Впору','Мало','На вырост','Примерить','Архив','Купить','Корзина'],C=['Верхняя одежда','Платья','Верх','Низ','Обувь','Бельё','Пижамы','Аксессуары','Другое'],Y=['Все сезоны','Домашнее','Зима','Весна','Лето','Осень','Демисезон']
 let items=[],page=1,status='',search='',cat='',season='',sz='',files={},timer,editing,busy=0
 function warn(x){msg.textContent=x;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',5500)}
 async function api(url,data={}){
@@ -17,56 +34,77 @@ onunhandledrejection=e=>warn(e.reason.message||'Нет связи с серве�
 const opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+E(x)+'</option>').join('')
 const field=(k,n,v='',type='text')=>'<label>'+n+'<input name="'+k+'" type="'+type+'" value="'+E(v)+'" '+(['title','pass','second','code'].includes(k)?'required':'')+'></label>'
 const sel=(k,n,a,v)=>'<label>'+n+'<select name="'+k+'">'+opts(a,v)+'</select></label>'
-async function start(){
-let {auth,setup}=await api('state')
-if(auth){items=await api('list');return show(1)}
-M.innerHTML='<img style="width:76px;height:76px;border-radius:20px;margin-top:12vh" src=/icon.png><h1>Гардероб Мии</h1><form><section>'+(setup?field('code','Код настройки','','password'):'<label>Профиль<select name=name><option value=1>Родитель 1</option><option value=2>Родитель 2</option></select></label>')+field('pass',setup?'Пароль 1':'Пароль','','password')+(setup?field('second','Пароль 2','','password'):'')+'</section>'+(setup?'<p>Введите код Umbrel и задайте два разных пароля от 10 символов.</p>':'')+'<button class=main>'+(setup?'Создать семью':'Войти')+'</button></form>'
-$('form').onsubmit=async e=>{e.preventDefault();await api('login',{name:'1',...Object.fromEntries(new FormData(e.target))});location.reload()}}
+let measures=[]
+async function syncData(){
+ const [a,b]=await Promise.all([api('list'),api('growth')])
+ items=a;measures=b
+}
+async function start(){await syncData();show(0)}
+function card(x){
+ const when=x.status==='Мало'?'<small>'+(x.importedSmall?'При обновлении':'С '+new Date(x.smallAt).toLocaleDateString('ru'))+'</small>':''
+ return '<article onclick="detail('+items.indexOf(x)+')"><div class=tile>'+(x.p?'<img loading=lazy src=/photo/'+x.id+'?'+x.rev+'>':'<svg width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#bdb6af" stroke-width=".8"><path d="'+paths[1]+'"/></svg>')+'<span>'+E(x.size)+'</span></div><b>'+E(x.title)+'</b>'+pill(x.status)+when+'</article>'
+}
+function home(){
+ let active=items.filter(x=>S.slice(0,4).includes(x.status)),pics=active.filter(x=>x.p).slice(0,3)
+ let deck=pics.map(x=>'<img src=/photo/'+x.id+'?'+x.rev+'>').join('')
+ let counts=S.slice(0,4).map((s,i)=>'<button onclick="show(1,S['+i+'])"><i></i>'+s+'<strong>'+active.filter(x=>x.status===s).length+'</strong></button>').join('')
+ return '<header><h1>Гардероб Мии</h1><button class=circle aria-label="Поиск" onclick="show(1);document.querySelector(&quot;input&quot;).focus()"><svg width=22 height=22 stroke=currentColor stroke-width=2 fill=none><circle cx=9 cy=9 r=7 /><path d="M14 14L21 21"/></svg></button></header><div class=banner><div><small>РОСТ МИИ</small><h1>'+(measures.length?measures[0].cm+' см':'— см')+'</h1><button class=active onclick="show(4)">Обновить рост</button></div><div class=deck>'+(deck||'<div class=mono>М</div>')+'</div></div><div class=counts>'+counts+'</div><header><h2>Недавно добавили</h2><button onclick="show(1)">Все ›</button></header>'+(active.length?'<div class=rail>'+active.slice(0,8).map(card).join('')+'</div>':'<section><p>Добавьте первую вещь и размер с бирки.</p><button class=main onclick="edit()">Добавить вещь</button></section>')+'<h2>Категории</h2><div class=cats>'+C.map((n,i)=>'<button onclick="show(1);cat=C['+i+'];show(1,String(),true)">'+n+' <small>'+active.filter(x=>x.category===n).length+'</small></button>').join('')+'</div>'
+}
+
+
+
+
+
 const paths=['M3 10L12 2L21 10V22H15V14H9V22H3Z','M8 3Q12 10 16 3L23 7L20 12L17 10V22H7V10L4 12L1 7Z','','M4 8H20L22 22H2ZM8 9V6A4 4 0 0 1 16 6V9','M2 6H22M2 12H22M2 18H22M7 3V9M16 9V15M9 15V21']
 function nav(){return '<nav>'+['Главная','Вещи','＋','Покупки','Настройки'].map((x,i)=>'<button class="'+(i===2?'add':i===page?'on':'')+'" onclick="'+(i===2?'edit()':'show('+i+')')+'">'+(i===2?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>')+x+'</button>').join('')+'</nav>'}
-const pill=s=>'<em style="background:'+(['#daf5dd','#ffead4','#ffdfdd','#deecff','#ede1ff','#eee','#d6f3ef','#eee'][S.indexOf(s)]||'#eee')+'">'+E(s)+'</em>'
+const pill=s=>'<em style="background:'+(['#daf5dd','#ffdfdd','#deecff','#ede1ff','#eee','#d6f3ef','#eee'][S.indexOf(s)]||'#eee')+'">'+E(s)+'</em>'
 function show(p,f='',keep=false){
 page=p;status=f;if(!keep)search=cat=season=sz=''
 scrollTo(0,0)
 let h='<h1>'+['Мия','Гардероб Мии','','Покупки','Настройки'][p]+'</h1>'
-if(p===0)h+='<div id=growth></div>'+'<section>'+S.map((s,i)=>'<label><button onclick="show('+(i===6?3:1)+',S['+i+'])">'+pill(s)+'</button><b>'+items.filter(x=>x.status===s).length+' ›</b></label>').join('')+'</section><p>Стоимость вещей без корзины и списка покупок</p><h2>'+total(items.filter(x=>!S.slice(6).includes(x.status)))+'</h2>'
-if(p===4)h+='<section><button onclick="copyDB()">Скачать резервную копию</button><p>Включает фото и данные обоих профилей. Храните файл в защищённом месте.</p></section><button onclick="api(\'logout\').then(()=>location.reload())">Выйти из аккаунта</button>'
+if(p===0)h=home()
+if(p===4)h+='<div id=growth></div><section>'+[4,6].map(i=>'<button onclick="show(1,S['+i+'])">'+S[i]+' ›</button>').join(' · ')+'<p>Стоимость гардероба</p><b>'+total(items.filter(x=>!S.slice(5).includes(x.status)))+'</b></section><section><button onclick="copyDB()">Скачать резервную копию</button><p>Доступ без пароля. Используйте только в доверенной сети.</p></section>'
 if(p===1||p===3)h+='<input type=search placeholder="Поиск по названию и бренду" value="'+E(search)+'" oninput="search=this.value;grid()"><div class=chips></div><div class=row>'+[['cat','Категория',C,cat],['season','Сезон',Y,season],['sz','Размер',[...new Set(items.map(x=>x.size).filter(Boolean))].sort(),sz]].map(([k,n,a,v])=>'<select aria-label="'+n+'" onchange="'+k+'=this.value;grid()"><option value="">'+n+'</option>'+opts(a,v)+'</select>').join('')+'</div><p id=count></p><div class=grid></div>'
-M.innerHTML=h+nav();grid();if(p===0)growthView()}
+M.innerHTML=h+nav();grid();if(p===4)growthView()}
 const total=a=>a.reduce((t,x)=>t+(Number(x.price)||0),0).toLocaleString('ru')+' ₽'
 function pickStatus(i){status=S[i]||"";grid()}function grid(){
 if(!$('.grid'))return
-if(page===1)$('.chips').innerHTML=['',...S].map((s,i)=>i===7?'':'<button class="'+(s===status?'active':'')+'" onclick="pickStatus('+(i-1)+')">'+(s||'Все вещи')+'</button>').join('')
-let a=items.filter(x=>(page===3?x.status==='Купить':status?x.status===status:S.slice(0,5).includes(x.status))&&(!cat||cat===x.category)&&(!season||season===x.season)&&(!sz||sz===x.size)&&(x.title+' '+x.brand).toLowerCase().includes(search.toLowerCase()))
+if(page===1)$('.chips').innerHTML=['',...S].map((s,i)=>i===6?'':'<button class="'+(s===status?'active':'')+'" onclick="pickStatus('+(i-1)+')">'+(s||'Все вещи')+'</button>').join('')
+let a=items.filter(x=>(page===3?x.status==='Купить':status?x.status===status:S.slice(0,4).includes(x.status))&&(!cat||cat===x.category)&&(!season||season===x.season)&&(!sz||sz===x.size)&&(x.title+' '+x.brand).toLowerCase().includes(search.toLowerCase()));if(status==='Мало')a.sort((x,y)=>y.smallAt-x.smallAt)
 $('#count').textContent='Вещей — '+a.length+(page===3?' · '+total(a):'')
-$('.grid').innerHTML=a.map(x=>'<article onclick="detail('+items.indexOf(x)+')">'+(x.p?'<img loading=lazy src=/photo/'+x.id+'?'+x.rev+'>':'<div class=blank>◇</div>')+'<b>'+E(x.title)+(x.size?' · '+E(x.size):'')+'</b>'+pill(x.status)+'</article>').join('')||'<section style="grid-column:1/-1"><h2>'+(items.length?'Здесь пока пусто':'Первая вещь Мии')+'</h2><button class=main onclick="edit()">＋ Добавить вещь</button></section>'}
+$('.grid').innerHTML=a.map(card).join('')||'<section style="grid-column:1/-1"><h2>'+(items.length?'Здесь пока пусто':'Первая вещь Мии')+'</h2><button class=main onclick="edit()">＋ Добавить вещь</button></section>'}
 function back(){show(page,status,true);refresh()}
 function detail(i){
 let x=items[i];editing=x;scrollTo(0,0)
-M.innerHTML='<header><button onclick="back()">‹ Назад</button><button onclick="edit(editing)">Изменить</button></header>'+(x.p?'<img class=hero src=/photo/'+x.id+'>':'')+'<header><h1 style="overflow-wrap:anywhere">'+E(x.title)+'</h1>'+pill(x.status)+'</header><section>'+[['Бренд',x.brand],['Размер',x.size],['Категория',x.category],['Сезон',x.season],['Цена',x.price&&x.price+' ₽'],['Дата',x.date],['Примечание',x.note]].map(([n,v])=>v?'<label>'+n+'<strong>'+E(v)+'</strong></label>':'').join('')+(x.link?'<a style="display:block" target=_blank rel=noreferrer href="'+E(x.link)+'">Открыть товар ↗</a>':'')+(x.t?'<img src=/tag/'+x.id+'>':'')+'</section><button class=main onclick="choose()">Изменить статус</button>'}
-function choose(){D.innerHTML=S.map((s,i)=>'<button style="display:block;width:100%" onclick="changeStatus('+i+')">'+pill(s)+'</button>').join('')+'<button onclick="D.close()">Отмена</button>';D.showModal()}
-async function changeStatus(i){D.close();await save({...editing,status:S[i]})}
-async function save(x){items=await api('save',x);show(x.status==='Купить'?3:1,S.slice(4).includes(x.status)?x.status:'')}
-async function growthView(b={}){
-let a=await api('growth',b),cm=a[0]?.cm
-if(!$('#growth'))return
-let review=items.filter(x=>cm&&['Впору','Впритык','На вырост'].includes(x.status)&&x.category!=='Обувь'&&/^[1-9][0-9]{1,2}$/.test(x.size)&&+x.size>=50&&+x.size<=cm+(x.status==='На вырост'?4:0))
-$('#growth').innerHTML='<section><h2>Рост '+(cm?cm+' см':'')+'</h2><form id=measure>'+field('day','Дата',new Date().toLocaleDateString('sv-SE'),'date')+field('cm','Рост, см','','number')+'<button>Записать замер</button></form><details><summary>История замеров</summary>'+a.map(x=>'<p>'+E(x.day)+' · '+x.cm+' см</p>').join('')+'</details></section>'+(review.length?'<h2>Стоит примерить</h2><p>Ориентир по ростовке в см. Вещи на вырост показаны с запасом до 4 см. Статус меняете вы.</p>'+review.map(x=>'<button onclick="detail('+items.indexOf(x)+')">'+E(x.title)+' · '+E(x.size)+' ›</button>').join(''):'')
-let m=$('#measure');m.elements.cm.step='0.1';m.elements.cm.required=m.elements.day.required=true
-m.onsubmit=e=>{e.preventDefault();growthView(Object.fromEntries(new FormData(m)))}
+M.innerHTML='<header><button onclick="back()">‹ Назад</button><button onclick="edit(editing)">Изменить</button></header>'+(x.p?'<img class=hero src=/photo/'+x.id+'>':'')+'<header><h1 style="overflow-wrap:anywhere">'+E(x.title)+'</h1>'+pill(x.status)+'</header><section>'+[['Посадка',x.manual?'Вручную':'По росту'],['Бренд',x.brand],['Размер',x.size],['Категория',x.category],['Сезон',x.season],['Цена',x.price&&x.price+' ₽'],['Дата',x.date],['Примечание',x.note]].map(([n,v])=>v?'<label>'+n+'<strong>'+E(v)+'</strong></label>':'').join('')+(x.link?'<a style="display:block" target=_blank rel=noreferrer href="'+E(x.link)+'">Открыть товар ↗</a>':'')+(x.t?'<img src=/tag/'+x.id+'>':'')+'</section><button class=main onclick="choose()">Действия с вещью</button>'}
+function choose(){D.innerHTML=['Автоматически по росту',...S].map((s,i)=>'<button onclick="changeStatus('+(i-1)+')">'+s+'</button>').join('')+'<button onclick="D.close()">Отмена</button>';D.showModal()}
+async function changeStatus(i){D.close();await save({...editing,status:S[i]||'',manual:i>=0&&i<4?S[i]:''})}
+async function save(x){items=await api('save',x);const saved=x.id?items.find(y=>y.id===x.id):items[0];show(saved.status==='Купить'?3:1,S.slice(4).includes(saved.status)?saved.status:'')}
+function growthView(){
+let m=measures
+$('#growth').innerHTML='<section><h2>Рост Мии</h2><form id=measure>'+field('day','Дата',new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),'date')+field('cm','Рост, см','','number')+'<button class=main>Сохранить замер</button></form><p>Размер 104 подходит при росте больше 98 и до 104 см. Для диапазона берём границы с бирки. Обувь и аксессуары проверяйте после примерки.</p>'+m.map(x=>'<label>'+E(x.day)+'<b>'+x.cm+' см</b></label>').join('')+'</section>'
+const form=$('#measure');form.elements.cm.step='0.1';form.elements.cm.min=30;form.elements.cm.max=220;form.elements.cm.required=form.elements.day.required=true;form.elements.day.max=form.elements.day.value
+form.onsubmit=async e=>{e.preventDefault();await api('growth',Object.fromEntries(new FormData(form)));await syncData();show(0)}
 }
+
+
+
+
+
+
+
 async function copyDB(){let a=document.createElement('a');a.href=URL.createObjectURL(await api('backup'));a.download='mia.db';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-async function refresh(){if(!$('nav')||document.hidden||document.activeElement?.closest('form'))return;let a=await api('list');if($('nav')&&JSON.stringify(a)!==JSON.stringify(items)){items=a;if($('.grid'))grid();else show(page)}}
+async function refresh(){let navEl=$('nav');if(!navEl||document.hidden||page===4)return;let [a,b]=await Promise.all([api('list'),api('growth')]);if(navEl===$('nav')&&JSON.stringify([items,measures])!==JSON.stringify([a,b])){items=a;measures=b;if($('.grid'))grid();else show(page)}}
 setInterval(refresh,15000)
 function edit(x={}){
 editing=x;files={};scrollTo(0,0)
-M.innerHTML='<header><button onclick="back()">Отмена</button><button form=f>Готово</button></header><h1>'+(x.id?'Изменить вещь':'Новая вещь')+'</h1><section><div id=drop tabindex=0></div><div class=row><button onclick="cam.click()">Камера</button><button onclick="pic.click()">Фото</button><button onclick="pastePic()">Вставить</button></div><div id=tagview></div><button onclick="labelpic.click()">＋ Фото бирки</button><input hidden type=file accept="image/*" id=cam capture=environment><input hidden type=file accept="image/*" id=pic><input hidden type=file accept="image/*" id=labelpic></section><form id=f><section>'+field('title','Название',x.title)+sel('category','Категория',C,x.category)+field('size','Размер',x.size)+sel('season','Сезон',Y,x.season)+sel('status','Статус',S,x.status||(page===3?'Купить':'Впору'))+'</section><section>'+field('brand','Бренд',x.brand)+field('price','Цена, ₽',x.price,'number')+field('date','Дата покупки',x.date,'date')+field('link','Ссылка',x.link,'url')+'<label>Примечание<textarea name=note>'+E(x.note)+'</textarea></label></section><button class=main>Сохранить</button></form>'
+M.innerHTML='<header><button onclick="back()">Отмена</button><button form=f>Готово</button></header><h1>'+(x.id?'Изменить вещь':'Новая вещь')+'</h1><section><div id=drop tabindex=0></div><div class=row><button onclick="cam.click()">Камера</button><button onclick="pic.click()">Фото</button><button onclick="pastePic()">Вставить</button></div><div id=tagview></div><button onclick="labelpic.click()">＋ Фото бирки</button><input hidden type=file accept="image/*" id=cam capture=environment><input hidden type=file accept="image/*" id=pic><input hidden type=file accept="image/*" id=labelpic></section><form id=f><section>'+field('title','Название',x.title)+sel('category','Категория',C,x.category)+field('size','Размер',x.size)+sel('season','Сезон',Y,x.season)+'</section><section>'+field('brand','Бренд',x.brand)+field('price','Цена, ₽',x.price,'number')+field('date','Дата покупки',x.date,'date')+field('link','Ссылка',x.link,'url')+'<label>Примечание<textarea name=note>'+E(x.note)+'</textarea></label></section><button class=main>Сохранить</button></form>'
 f.elements.price.min=0;f.elements.price.step='0.01'
 for(let c of [cam,pic,labelpic])c.onchange=()=>loadPhoto(c.files[0],c===labelpic?'tag':'photo')
 drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();loadPhoto(e.dataTransfer.files[0])}
 if(x.p)preview('photo','/photo/'+x.id)
 if(x.t)preview('tag','/tag/'+x.id)
-f.onsubmit=async e=>{e.preventDefault();if(busy)return warn('Фото ещё обрабатывается');let form=e.target;if(form.pending)return;form.pending=true;try{await save({...x,...Object.fromEntries(new FormData(form)),...files})}finally{form.pending=false}}
+f.onsubmit=async e=>{e.preventDefault();if(busy)return warn('Фото ещё обрабатывается');let form=e.target;if(form.pending)return;form.pending=true;try{let data=Object.fromEntries(new FormData(form));await save({status:page===3?'Купить':'',...x,...data,...files,manual:data.size===x.size&&data.category===x.category?x.manual:''})}finally{form.pending=false}}
 }
 function preview(k,src){let el=k==='photo'?drop:tagview;el.innerHTML=src?'<img src="'+src+'"><button>Убрать фото</button>':'';if(src)el.lastChild.onclick=()=>{files[k]='';el.innerHTML=''}}
 async function loadPhoto(file,k='photo'){

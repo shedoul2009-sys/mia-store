@@ -2,24 +2,33 @@ import fs from 'node:fs'
 import {DatabaseSync} from 'node:sqlite'
 import assert from 'node:assert/strict'
 import os from 'node:os'
-let base='http://127.0.0.1:8791/',cookies={}
-async function post(k,u,b={},code=200){
-let r=await fetch(base+u,{method:'POST',headers:{cookie:cookies[k]||'','x-mia':'1'},body:JSON.stringify(b)})
+import vm from 'node:vm'
+let base='http://127.0.0.1:8791/'
+async function post(u,b={},code=200){
+let r=await fetch(base+u,{method:'POST',headers:{'x-mia':'1'},body:JSON.stringify(b)})
 assert.equal(r.status,code,u)
-if(r.headers.has('set-cookie'))cookies[k]=r.headers.get('set-cookie').split(';')[0]
 return u==='backup'?Buffer.from(await r.arrayBuffer()):r.json()
 }
-await post(1,'list',{},401)
-await post(1,'login',{name:'1',code:'test',pass:'aaaaaaaaaaa',second:'bbbbbbbbbbb'})
-await post(2,'login',{name:'2',pass:'bbbbbbbbbbb'})
+let [old]=await post('list')
+assert.equal(old.status,'Впору')
+assert.equal(old.p,1)
 let img=fs.readFileSync('icon.png'),pic='data:image/png;base64,'+img.toString('base64')
-let [x]=await post(1,'save',{title:'Куртка',status:'Впору',photo:pic,tag:pic})
-assert.deepEqual((await post(2,'list'))[0],x)
-for(let c of ['photo','tag'])assert.deepEqual(Buffer.from(await (await fetch(base+c+'/'+x.id,{headers:{cookie:cookies[2]}})).arrayBuffer()),img)
-x.status='Мало'
-await post(2,'save',x);await post(1,'save',x,409)
-await post(1,'growth',{day:'2026-12-25',cm:105})
+const add=(size,category='Пижамы',status='')=>post('save',{title:'Вещь',size,category,status,season:'Домашнее',photo:pic,tag:pic})
+await add('98–104');await add('110');await add('26','Обувь');await add('92','Пижамы','Архив');let a=await add('98')
+assert.deepEqual(a.map(x=>x.status),['Мало','Архив','Примерить','На вырост','Впору','Впору'])
+await post('growth',{day:'2026-02-01',cm:105})
+let b=await post('list')
+assert.deepEqual(b.map(x=>x.status),['Мало','Архив','Примерить','Впору','Мало','Мало'])
+assert(b[0].smallAt<b[4].smallAt)
+let c=await post('save',{...b[0],title:'Изменено'})
+assert.equal(c[0].smallAt,a[0].smallAt)
+await post('save',b[0],409)
 let file=fs.mkdtempSync(os.tmpdir()+'/mia-')+'/copy.db'
-fs.writeFileSync(file,await post(2,'backup'))
+fs.writeFileSync(file,await post('backup'))
 let db=new DatabaseSync(file)
-console.log(db.prepare('pragma integrity_check').get(),db.prepare('select rev,body,length(photo),length(tag) from items').get(),db.prepare('select * from growth').get())
+assert.equal(db.prepare('select count(*) n from users').get().n,0)
+assert.equal(db.prepare('pragma integrity_check').get().integrity_check,'ok')
+let el={},context={document:{querySelector:q=>el[q]??={}},setInterval(){},scrollTo(){},itemsData:c}
+vm.runInNewContext(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0].replace(/start\(\)\s*$/,'items=itemsData;show(0);show(1,"Мало");detail(1)'),context)
+assert(el['.grid'].innerHTML.indexOf('Изменено')>el['.grid'].innerHTML.indexOf('Вещь'))
+console.log('OK')
