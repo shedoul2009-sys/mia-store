@@ -1,0 +1,22 @@
+manifestVersion: 1
+id: mia-closet
+category: files
+name: Mia Closet
+version: "0.1.0"
+tagline: Гардероб Мии для двух родителей
+description: >-
+  Семейный каталог с фото, размерами, замерами роста и списком покупок.
+  Для первого входа используйте сгенерированный пароль приложения как код настройки.
+developer: Mia Family
+website: https://umbrel.com
+dependencies: []
+repo: ""
+support: ""
+port: 48791
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+torOnly: false
+submitter: Mia Family
+submission: ""

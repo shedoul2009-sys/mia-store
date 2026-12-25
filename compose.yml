@@ -1,0 +1,11 @@
+services:
+  server:
+    image: node:24-bookworm-slim
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.js"]
+    ports:
+      - "127.0.0.1:48791:8791"
+    volumes:
+      - ./mia-closet/src:/app:ro
+      - ./private:/data
