@@ -47,6 +47,8 @@ async function snapshot(file){
 
 
 
+const auth=require('./auth.js')(root)
+const authPaths=new Set(['/auth-state','/setup','/login','/logout'])
 const assets={'/':'index.html','/icon.png':'icon.png','/manifest.webmanifest':'manifest.webmanifest'}
 const list=()=>sql("select id,rev,body,length(photo)>0 p,length(tag)>0 t from items order by rowid desc").all().map(({body,...x})=>({...JSON.parse(body),...x}))
 function check(ok,status=400){if(!ok)throw status}
@@ -62,6 +64,7 @@ if(Object.hasOwn(assets,url))return send(fs.readFileSync(__dirname+'/'+assets[ur
 check(!['cross-site','same-site'].includes(req.headers['sec-fetch-site']),403)
 
 
+if(!authPaths.has(url))check(auth.authenticated(req),401)
 if(/^\/(photo|tag)\/[a-f0-9-]+$/.test(url)){
 let [,col,id]=url.split('/'),x=sql('select '+col+' x from items where id=?').get(id)?.x
 check(x,404);return send(Buffer.from(x.split(',')[1],'base64'),x.slice(5,x.indexOf(';')))
@@ -71,6 +74,7 @@ check(req.method==='POST'&&req.headers['x-mia']==='1',403)
 let chunks=[],size=0
 for await(let c of req){check((size+=c.length)<9500000,413);chunks.push(c)}
 const b=JSON.parse(Buffer.concat(chunks).toString())
+if(authPaths.has(url))return send(auth.handle(url,req,res,b))
 
 
 

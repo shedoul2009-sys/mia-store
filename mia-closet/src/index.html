@@ -17,6 +17,7 @@ section,dialog{background:#f7f7f7;box-shadow:none;border-radius:24px}input,selec
 .counts,.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.counts button,.cats button{background:#f6f6f6;border-radius:16px;display:flex;align-items:center;gap:6px;padding:15px 11px;font-size:14px}.counts strong,.cats small{margin-left:auto}.counts i{width:8px;height:8px;background:#6c9778;border-radius:50%}.counts button:nth-child(2) i{background:#c16852}.counts button:nth-child(3) i{background:#7c94c1}.counts button:nth-child(4) i{background:#ba8f52}
 .rail{display:flex;gap:12px;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.rail article{flex:0 0 min(44%,175px);scroll-snap-align:start}
 article{box-shadow:none;padding:0 0 10px}.tile{background:#f6f5f4;position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:20px;overflow:hidden}.tile img{position:absolute;height:100%;padding:7%;mix-blend-mode:multiply}.tile span:not(:empty){position:absolute;right:9px;bottom:9px;padding:5px 10px;font-size:13px;font-weight:650;border-radius:16px;background:#fffe;max-width:90%}article small{display:block;font-size:12px;margin-top:6px}em{font-size:12px;font-weight:500;letter-spacing:0}#drop{background:#fff;border:1px dashed #bbb;color:#333;border-radius:20px}.hero{background:#f8f7f5;border-radius:26px}dialog button{display:block;width:100%;border-bottom:1px solid #eee}
+.auth{max-width:380px;margin:9vh auto 0}.auth img{width:72px;height:72px;border-radius:20px}.auth h1{margin-top:20px}.auth input:not([type=checkbox]){background:white;border:1px solid #ddd;padding:13px;width:100%;margin:7px 0}.auth label{display:block;border:0;min-height:0;margin:8px 0}.auth label>*{max-width:none;text-align:left}.auth .remember{display:flex;justify-content:flex-start;gap:10px;margin:16px 0}.auth input[type=checkbox]{width:20px;height:20px;accent-color:#111}.auth button{margin-top:10px}.auth #error{color:#a22626;min-height:1em}.auth p{font-size:14px}
 </style>
 
 <main></main><dialog></dialog><div id=msg role=alert></div>
@@ -26,9 +27,9 @@ const S=['Впору','Мало','На вырост','Примерить','Ар�
 let items=[],page=1,status='',search='',cat='',season='',sz='',files={},timer,editing,busy=0
 function warn(x){msg.textContent=x;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',5500)}
 async function api(url,data={}){
-let r=await fetch('/'+url,url==='state'?{}:{method:'POST',headers:{'X-Mia':'1'},body:JSON.stringify(data)})
+let r=await fetch('/'+url,{method:'POST',headers:{'X-Mia':'1','Content-Type':'application/json'},body:JSON.stringify(data)})
 if(r.status===401)location.reload()
-if(!r.ok)throw Error(({409:'Вещь уже изменена. Откройте её заново и проверьте данные.',403:'Проверьте пароль или код настройки',429:'Повторите вход через минуту',400:'Проверьте поля и пароли',413:'Слишком большой файл'})[r.status]||'Ошибка сервера '+r.status)
+if(!r.ok)throw Error(({409:'Вещь уже изменена. Откройте её заново и проверьте данные.',403:'Проверьте пароль или код настройки',429:'Слишком много попыток. Повторите вход через 5 минут',426:'Для входа из интернета нужен HTTPS',400:'Проверьте поля и пароли',413:'Слишком большой файл'})[r.status]||'Ошибка сервера '+r.status)
 return url==='backup'?r.blob():r.json()}
 onunhandledrejection=e=>warn(e.reason.message||'Нет связи с сервером')
 const opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+E(x)+'</option>').join('')
@@ -39,7 +40,15 @@ async function syncData(){
  const [a,b]=await Promise.all([api('list'),api('growth')])
  items=a;measures=b
 }
-async function start(){await syncData();show(0)}
+function localAccess(){return /^(localhost|umbrel\.local|\[::1\])$/.test(location.hostname)||/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(location.hostname)}
+function loginView(setup){
+ const local=localAccess(),secure=location.protocol==='https:'
+ M.innerHTML='<div class="auth"><img src=/icon.png alt=""><h1>Гардероб Мии</h1>'+(!local&&!secure?'<section><h2>Нужно защищённое соединение</h2><p>Вход через интернет возможен только по HTTPS.</p><a href="https://'+E(location.host)+'/">Открыть HTTPS ›</a></section>':setup&&!local?'<section><p>Первоначальную настройку выполните в домашней сети.</p></section>':'<section><h2>'+(setup?'Создайте семейный пароль':'Вход')+'</h2><form id=authform>'+(setup?'<p>Код настройки можно получить в терминале Umbrel. Он нужен только один раз.</p><label>Код настройки<input name=code required autocomplete=off autocapitalize=none spellcheck=false></label>':'')+'<label>Семейный пароль<input type=password name=pass required maxlength=256 '+(setup?'minlength=12 autocomplete=new-password':'autocomplete=current-password')+'></label>'+(setup?'<label>Повторите пароль<input name=second type=password required minlength=12 maxlength=256 autocomplete=new-password></label><p>Не менее 12 символов. Не используйте пароль от роутера.</p>':'')+'<label class=remember><input name=remember type=checkbox checked>Запомнить меня на 90 дней</label><p id=error role=alert></p><button class=main>'+(setup?'Создать пароль':'Войти')+'</button></form></section>')+'</div>'
+ const f=$('#authform');if(!f)return
+ f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;$('#error').textContent='';try{const data=Object.fromEntries(new FormData(f));data.remember=f.elements.remember.checked;await api(setup?'setup':'login',data);await syncData();show(0)}catch(e){$('#error').textContent=e.message}finally{btn.disabled=false}}
+}
+async function start(){const auth=await api('auth-state');if(auth.authenticated){await syncData();show(0)}else loginView(!auth.configured)}
+async function logout(){await api('logout');items=[];measures=[];files={};editing=null;location.reload()}
 function card(x){
  const when=x.status==='Мало'?'<small>'+(x.importedSmall?'При обновлении':'С '+new Date(x.smallAt).toLocaleDateString('ru'))+'</small>':''
  return '<article onclick="detail('+items.indexOf(x)+')"><div class=tile>'+(x.p?'<img loading=lazy src=/photo/'+x.id+'?'+x.rev+'>':'<svg width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#bdb6af" stroke-width=".8"><path d="'+paths[1]+'"/></svg>')+'<span>'+E(x.size)+'</span></div><b>'+E(x.title)+'</b>'+pill(x.status)+when+'</article>'
@@ -63,7 +72,7 @@ page=p;status=f;if(!keep)search=cat=season=sz=''
 scrollTo(0,0)
 let h='<h1>'+['Мия','Гардероб Мии','','Покупки','Настройки'][p]+'</h1>'
 if(p===0)h=home()
-if(p===4)h+='<div id=growth></div><section>'+[4,6].map(i=>'<button onclick="show(1,S['+i+'])">'+S[i]+' ›</button>').join(' · ')+'<p>Стоимость гардероба</p><b>'+total(items.filter(x=>!S.slice(5).includes(x.status)))+'</b></section><section><button onclick="copyDB()">Скачать резервную копию</button><p>Доступ без пароля. Используйте только в доверенной сети.</p></section>'
+if(p===4)h+='<div id=growth></div><section>'+[4,6].map(i=>'<button onclick="show(1,S['+i+'])">'+S[i]+' ›</button>').join(' · ')+'<p>Стоимость гардероба</p><b>'+total(items.filter(x=>!S.slice(5).includes(x.status)))+'</b></section><section><button onclick="copyDB()">Скачать резервную копию</button></section><section><h2>Безопасность</h2><p>Вход защищён семейным паролем.</p><button onclick="logout()">Выйти из аккаунта</button></section>'
 if(p===1||p===3)h+='<input type=search placeholder="Поиск по названию и бренду" value="'+E(search)+'" oninput="search=this.value;grid()"><div class=chips></div><div class=row>'+[['cat','Категория',C,cat],['season','Сезон',Y,season],['sz','Размер',[...new Set(items.map(x=>x.size).filter(Boolean))].sort(),sz]].map(([k,n,a,v])=>'<select aria-label="'+n+'" onchange="'+k+'=this.value;grid()"><option value="">'+n+'</option>'+opts(a,v)+'</select>').join('')+'</div><p id=count></p><div class=grid></div>'
 M.innerHTML=h+nav();grid();if(p===4)growthView()}
 const total=a=>a.reduce((t,x)=>t+(Number(x.price)||0),0).toLocaleString('ru')+' ₽'
