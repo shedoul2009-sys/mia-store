@@ -24,6 +24,7 @@ function write(ops){
  state=next;rev++
  for(const send of waiting)send()
 }
+const alice=require('./alice')(db,()=>state,write)
 const assets=new Map(Object.entries({'index.html':'text/html','app.js':'text/javascript','theme.js':'text/javascript','model.js':'text/javascript','catalog.js':'text/javascript','sw.js':'text/javascript','style.css':'text/css','manifest.webmanifest':'application/manifest+json','icon.png':'image/png'}))
 http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
@@ -35,11 +36,17 @@ http.createServer(async(req,res)=>{
   if(req.method==='GET'&&assets.has(file)){
    res.setHeader('Content-Type',assets.get(file)+'; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/'+file))
   }
-  if(req.method!=='POST'||req.headers['x-market']!=='1'||(req.headers['sec-fetch-site']&&!['none','same-origin'].includes(req.headers['sec-fetch-site'])))throw 403
+  const hook=/^\/alice\/[a-f0-9]{64}$/.test(path)
+  if(req.method!=='POST'||(!hook&&(req.headers['x-market']!=='1'||(req.headers['sec-fetch-site']&&!['none','same-origin'].includes(req.headers['sec-fetch-site'])))))throw 403
   let body=''
   req.setEncoding('utf8')
   for await(const part of req){body+=part;if(body.length>200000)throw 413}
   const b=JSON.parse(body)
+  if(hook)return reply(alice.hook(path,b))
+  if(path==='/alice-config'){
+   if(!auth.authenticated(req))throw 401
+   return reply(alice.config(b))
+  }
   if(path!=='/sync')return reply(auth.handle(path,req,res,b))
   if(!auth.authenticated(req))throw 401
   if(b.ops?.length)write(b.ops)

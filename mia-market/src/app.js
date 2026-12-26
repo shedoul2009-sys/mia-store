@@ -114,8 +114,9 @@ function sheetOpen(title,html,save){
 }
 $('#close').onclick=()=>modal.close()
 $('#options').onclick=()=>{
- sheetOpen('Настройки','<div><span class="theme-label">Оформление</span><div class="theme-select" role="group" aria-label="Тема приложения">'+['Системная','Светлая','Тёмная'].map((name,i)=>'<button type="button" data-theme-mode="'+themeModes[i]+'" aria-pressed="'+(themeMode===themeModes[i])+'">'+name+'</button>').join('')+'</div></div><label>Не гасить экран в списке<input id="keep" type="checkbox"></label><small>В системном режиме оформление повторяет тему телефона. Для быстрого ввода перечислите товары через запятую, например «Молоко 2 л, хлеб, яйца 10 шт». Нажмите ••• на плитке каталога или удерживайте её, чтобы открыть настройки товара.</small><small id="network"></small><button type="button" class="alt" id="exit">Выйти на этом устройстве</button><button class="primary">Готово</button>')
- $('#network').textContent=(navigator.serviceWorker?.controller?'Офлайн-режим готов.':isSecureContext?'Для проверки офлайн-режима обновите страницу.':'Для офлайн-режима откройте по HTTPS.')+' Версия 1.1.0'
+ sheetOpen('Настройки','<div><span class="theme-label">Оформление</span><div class="theme-select" role="group" aria-label="Тема приложения">'+['Системная','Светлая','Тёмная'].map((name,i)=>'<button type="button" data-theme-mode="'+themeModes[i]+'" aria-pressed="'+(themeMode===themeModes[i])+'">'+name+'</button>').join('')+'</div></div><label>Не гасить экран в списке<input id="keep" type="checkbox"></label><small>В системном режиме оформление повторяет тему телефона. Для быстрого ввода перечислите товары через запятую, например «Молоко 2 л, хлеб, яйца 10 шт». Нажмите ••• на плитке каталога или удерживайте её, чтобы открыть настройки товара.</small><button type="button" class="alt" id="alice">Алиса · подключение</button><small id="network"></small><button type="button" class="alt" id="exit">Выйти на этом устройстве</button><button class="primary">Готово</button>')
+ $('#alice').onclick=()=>aliceSettings()
+ $('#network').textContent=(navigator.serviceWorker?.controller?'Офлайн-режим готов.':isSecureContext?'Для проверки офлайн-режима обновите страницу.':'Для офлайн-режима откройте по HTTPS.')+' Версия 1.2.0'
  sheet.querySelectorAll('[data-theme-mode]').forEach(button=>button.onclick=()=>{
   chooseTheme(button.dataset.themeMode)
   sheet.querySelectorAll('[data-theme-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeMode===themeMode)))
@@ -234,4 +235,31 @@ function draw(){
  }
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Офлайн-режим недоступен'))
+
+async function aliceSettings(action='status',skill=''){
+ const secure=location.protocol==='https:'
+ sheetOpen('Алиса','<p>Проверяю подключение…</p>')
+ try{
+  const c=await post('alice-config',{action,skill})
+  if(!modal.open||$('h2').textContent!=='Алиса')return
+  const on=!!c.path
+  sheet.innerHTML='<small>Приватный навык · только добавление покупок</small>'+
+   (!secure?'<p>Откройте настройки через внешний HTTPS-адрес «Покупок». Для Яндекса нужен доступный из интернета адрес.</p>':
+    (on?'<strong>Приём команд включён</strong><small>Секретный Webhook URL. Вставьте его только в Яндекс Диалоги. Не отправляйте ссылку в чат и не публикуйте её.</small><input type="password" id="url" aria-label="Webhook URL" readonly><button type="button" class="primary" id="copy-hook">Скопировать Webhook URL</button><small id="copy-result"></small><small>Проверка — «Добавь молоко и хлеб». Если адрес раскрыт, отключите и включите приём заново, затем замените URL в Яндексе.</small>':
+    '<p>Создайте приватный навык в Яндекс Диалогах. Если ID навыка уже известен, укажите его для дополнительной проверки.</p><input id="skill" maxlength="80" placeholder="ID навыка (необязательно)"><button type="button" class="primary" id="enable-hook">Включить и получить адрес</button>'))+
+   (on?'<button class="danger" type="button" id="stop-hook">Отключить Алису</button>':'')+
+   '<button type="button" class="alt" id="back-settings">Назад</button>'
+  $('#back-settings').onclick=()=>$('#options').onclick()
+  if(on)$('#stop-hook').onclick=()=>{if(confirm('Отключить приём команд? Старый адрес перестанет работать.'))aliceSettings('disable')}
+  if(!secure)return
+  if(!on){$('#enable-hook').onclick=()=>aliceSettings('enable',$('#skill').value.trim());return}
+  const url=$('#url');url.value=location.origin+c.path
+  $('#copy-hook').onclick=async()=>{
+   try{await navigator.clipboard.writeText(url.value);$('#copy-result').textContent='Адрес скопирован.'}
+   catch{url.type='text';url.focus();url.select();$('#copy-result').textContent='Скопируйте выделенный адрес вручную.'}
+  }
+ }catch(err){
+  if(modal.open)sheet.innerHTML='<p>'+(err===400?'Проверьте ID навыка.':'Не удалось получить настройки. Проверьте соединение и версию сервера.')+'</p><button class="primary">Закрыть</button>'
+ }
+}
 init()

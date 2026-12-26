@@ -44,4 +44,4 @@ function apply(s,o){
   else a.done=!!o.value
  }else throw 400
 }
-if(typeof module!=='undefined')module.exports={apply,blank}
+if(typeof module!=='undefined')module.exports={apply,blank,key}

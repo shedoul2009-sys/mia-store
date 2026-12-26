@@ -16,5 +16,6 @@ const groups={
 const base={}
 for(const [c,line] of Object.entries(groups))for(const entry of line.split('|').filter(Boolean)){
  const [,e,n]=entry.match(/^(.+?)([А-ЯЁ].*)$/u)
- base[key(n)]={n,e,c,q:'',pri:false}
+ base[(typeof module==="undefined"?key:require("./model").key)(n)]={n,e,c,q:'',pri:false}
 }
+if(typeof module!=='undefined')module.exports=base
