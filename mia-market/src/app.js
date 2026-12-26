@@ -85,7 +85,7 @@ function parse(str){
   let n=(m?m[1]:t).trim(),q=m?m[2]:''
   const first=t.match(/^(\d+(?:[.,]\d+)?\s*(?:кг|г|л|мл|шт|уп)\.?)\s+(.+)$/i)
   if(first){n=first[2];q=first[1]}
-  const k=key(n),found=cat[k]||cat[key(aliases[k.slice(1)]||'')]
+  const k=key(n),ak=key(aliases[k.slice(1)]||''),found=cat[k]||cat[ak]||base[k]||base[ak]
   return {...(found||{n:n[0].toUpperCase()+n.slice(1),e:'🛒',c:'Прочее',pri:false}),q}
  })
 }
@@ -114,8 +114,12 @@ function sheetOpen(title,html,save){
 }
 $('#close').onclick=()=>modal.close()
 $('#options').onclick=()=>{
- sheetOpen('Настройки','<label>Не гасить экран в списке<input id="keep" type="checkbox"></label><small>Тема меняется вместе с темой телефона. Для быстрого ввода перечислите товары через запятую, например «Молоко 2 л, хлеб, яйца 10 шт». Удерживайте плитку, чтобы добавить в избранное.</small><small id="network"></small><button type="button" class="alt" id="exit">Выйти на этом устройстве</button><button class="primary">Готово</button>')
- $('#network').textContent=(navigator.serviceWorker?.controller?'Офлайн-режим готов.':isSecureContext?'Для проверки офлайн-режима обновите страницу.':'Для офлайн-режима откройте по HTTPS.')+' Версия 1.0.0'
+ sheetOpen('Настройки','<div><span class="theme-label">Оформление</span><div class="theme-select" role="group" aria-label="Тема приложения">'+['Системная','Светлая','Тёмная'].map((name,i)=>'<button type="button" data-theme-mode="'+themeModes[i]+'" aria-pressed="'+(themeMode===themeModes[i])+'">'+name+'</button>').join('')+'</div></div><label>Не гасить экран в списке<input id="keep" type="checkbox"></label><small>В системном режиме оформление повторяет тему телефона. Для быстрого ввода перечислите товары через запятую, например «Молоко 2 л, хлеб, яйца 10 шт». Нажмите ••• на плитке каталога или удерживайте её, чтобы открыть настройки товара.</small><small id="network"></small><button type="button" class="alt" id="exit">Выйти на этом устройстве</button><button class="primary">Готово</button>')
+ $('#network').textContent=(navigator.serviceWorker?.controller?'Офлайн-режим готов.':isSecureContext?'Для проверки офлайн-режима обновите страницу.':'Для офлайн-режима откройте по HTTPS.')+' Версия 1.1.0'
+ sheet.querySelectorAll('[data-theme-mode]').forEach(button=>button.onclick=()=>{
+  chooseTheme(button.dataset.themeMode)
+  sheet.querySelectorAll('[data-theme-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeMode===themeMode)))
+ })
  $('#keep').checked=localStorage.keep==='yes';$('#keep').disabled=!navigator.wakeLock
  if(!navigator.wakeLock)$('#keep').parentNode.prepend('Недоступно · ')
  $('#keep').onchange=e=>{localStorage.keep=e.target.checked?'yes':'no';wake()}
@@ -125,26 +129,34 @@ $('#options').onclick=()=>{
  }
 }
 function editor(p={n:'',e:'🛒',q:'',c:'Прочее'},edit=false){
- const star=!!s.stars[key(p.n)]
+ const star=!!s.stars[key(p.n)],catalogEntry=p.n&&!!cat[key(p.n)]
+ const removed=edit&&!!s.hiddenCatalog?.[key(p.n)]
  sheetOpen(edit?'Изменить товар':'Добавить товар',
  '<div class="line"><input id="emoji" aria-label="Эмодзи" maxlength="24" value="'+esc(p.e)+'"><input id="name" required maxlength="80" placeholder="Название" '+(edit?'readonly':'')+' value="'+esc(p.n)+'"></div>'+
  '<input id="amount" maxlength="32" placeholder="Количество, например 1 л" value="'+esc(p.q)+'">'+
  '<label>Категория<select id="cat">'+Object.keys(groups).map(c=>'<option>'+c+'</option>').join('')+'</select></label>'+
- '<label>❗ Приоритетная покупка<input id="priority" type="checkbox"></label><label>☆ Избранное<input id="star" type="checkbox"></label>'+
- '<button class="primary">'+(edit?'Сохранить':'Добавить')+'</button>'+(edit?'<button class="danger" type="button" id="remove">Убрать из списка</button>':''),()=>{
+ '<label>❗ Приоритетная покупка<input id="priority" type="checkbox"></label>'+
+ (removed?'<small>Товар удалён из каталога.</small>':'<label>☆ Избранное<input id="star" type="checkbox"></label>')+
+ '<button class="primary">'+(edit?'Сохранить':'Добавить')+'</button>'+(edit?'<button class="danger" type="button" id="remove">Убрать из списка</button>':'')+
+ (catalogEntry?'<button class="danger" type="button" id="catalog-remove">Удалить из каталога</button>':''),()=>{
   const n=$('#name').value.trim()
   if(!n||n.length>80)return false
   const ops=[],item={n,e:$('#emoji').value.trim()||'🛒',q:$('#amount').value.trim(),c:$('#cat').value,pri:$('#priority').checked}
   if(edit||s.items[key(n)]?.done!==false)ops.push({...item,type:edit?'edit':'add',target:p.id})
   else toast('Уже в списке')
-  if($('#star').checked!==!!s.stars[key(n)])ops.push({type:'star',n,value:$('#star').checked})
+  if($('#star')&&$('#star').checked!==!!s.stars[key(n)])ops.push({type:'star',n,value:$('#star').checked})
   query.value='';commit(ops);draw()
  })
- $('#cat').value=p.c;$('#priority').checked=!!p.pri;$('#star').checked=star
+ $('#cat').value=p.c;$('#priority').checked=!!p.pri;if($('#star'))$('#star').checked=star
+ if(catalogEntry)$('#catalog-remove').onclick=()=>{
+  if(confirm('Удалить «'+p.n+'» из каталога? Текущий список покупок и шаблоны сохранятся.')){
+   commit([{type:'catalog-remove',n:p.n}]);modal.close();toast('Удалено из каталога')
+  }
+ }
  if(edit)$('#remove').onclick=()=>{commit([{type:'remove',n:p.n,target:p.id,was:p.done}]);modal.close()}
  else{
   $('#name').oninput=e=>{
-   const k=key(e.target.value),a=cat[k]
+   const k=key(e.target.value),a=cat[k]||base[k]
    $('#cat').value=a?.c||'Прочее';$('#emoji').value=a?.e||'🛒'
    $('#star').checked=!!s.stars[k]
   }
@@ -171,6 +183,7 @@ $('#plus').onclick=()=>{
 }
 function draw(){
  cat={...base,...s.catalog}
+ for(const k of Object.keys(s.hiddenCatalog||{}))delete cat[k]
  const q=query.value.trim(),search=key(q).slice(1)
  $('#title').textContent=tabs[tab].textContent
  tabs.forEach((b,i)=>b.classList.toggle('active',i===tab))
@@ -194,12 +207,12 @@ function draw(){
   const popular=['Молоко','Сыр','Яйца','Хлеб','Помидоры','Огурцы','Бананы','Яблоки','Картофель','Курица','Макароны','Кофе']
   const order=p=>q?(key(p.n).startsWith('@'+search)?0:1):popular.includes(p.n)?popular.indexOf(p.n):100
   rows.sort((a,b)=>order(a)-order(b))
-  if(q&&!rows.length)html+='<button class="alt"'+action(()=>add(parse(q),true))+' >＋ '+esc(q)+'</button>'
+  if(q&&!rows.length)html+='<button class="alt"'+action(()=>add(parse(q),true))+' >＋ Создать: '+esc(q)+'</button>'
   else if(!rows.length)html+=empty(filter===1?'Пока нет избранного':'Свои продукты',filter===1?'Удерживайте плитку товара и отметьте звёздочку.':'Новые названия появятся здесь автоматически.')
   else html+='<div class="grid">'+rows.map(p=>{
    const k=key(p.n),a=s.items[k],inList=a&&!a.done
    const edit=()=>inList?editor(a,true):editor(p)
-   return '<button class="tile"'+action(()=>inList?edit():add([p],!!q),edit)+'>'+(s.stars[k]?'<strong>★</strong>':'')+'<i>'+esc(p.e)+'</i>'+esc(p.n)+'<small>'+esc(p.c)+'</small><em>'+(inList?'✓':'+')+'</em></button>'
+   return '<div class="tile-wrap"><button class="tile"'+action(()=>inList?edit():add([p],!!q),edit)+'>'+(s.stars[k]?'<strong>★</strong>':'')+'<i>'+esc(p.e)+'</i>'+esc(p.n)+'<small>'+esc(p.c)+'</small><em>'+(inList?'✓':'+')+'</em></button><button type="button" class="tile-menu" aria-label="Настройки товара '+esc(p.n)+'"'+action(edit)+'>•••</button></div>'
   }).join('')+'</div>'
  }else{
   const rank=p=>Object.keys(groups).indexOf(p.c)

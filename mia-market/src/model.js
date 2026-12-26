@@ -1,6 +1,6 @@
 'use strict'
 const key=n=>'@'+n.trim().replace(/\s+/g,' ').toLowerCase().replaceAll('ё','е')
-const blank=()=>({items:{},catalog:{},stars:{},sets:{}})
+const blank=()=>({items:{},catalog:{},stars:{},sets:{},hiddenCatalog:{}})
 function check(s,max=80,optional=false){
  if(typeof s!=='string'||s.length>max||(!optional&&!s.trim()))throw 400
 }
@@ -19,12 +19,24 @@ function apply(s,o){
  }
  check(o.n)
  const k=key(o.n),a=s.items[k]
- if(o.type==='star'){s.stars[k]=!!o.value;return}
+ // Old databases and offline snapshots may not contain the new property.
+ if(o.type==='catalog-remove'){
+  (s.hiddenCatalog??={})[k]=true
+  delete s.catalog[k]
+  delete s.stars[k]
+  return
+ }
+ if(o.type==='star'){
+  if(!s.hiddenCatalog?.[k])s.stars[k]=!!o.value
+  return
+ }
  if(o.type==='add'||o.type==='edit'){
   if(o.type==='add'&&a&&!a.done)return
   if(o.type==='edit'&&a?.id!==o.target)return
   const p=product(o)
-  s.catalog[k]={...p,q:'',pri:false}
+  if(o.type==='add'&&s.hiddenCatalog)delete s.hiddenCatalog[k]
+  // Edits to a shopping item do not bring back a removed catalog entry.
+  if(!s.hiddenCatalog?.[k])s.catalog[k]={...p,q:'',pri:false}
   s.items[k]={...p,id:o.type==='edit'?a.id:o.id,done:o.type==='edit'?a.done:false}
  }else if(o.type==='done'||o.type==='remove'){
   if(!a||a.id!==o.target)return

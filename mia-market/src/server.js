@@ -24,7 +24,7 @@ function write(ops){
  state=next;rev++
  for(const send of waiting)send()
 }
-const assets=new Map(Object.entries({'index.html':'text/html','app.js':'text/javascript','model.js':'text/javascript','catalog.js':'text/javascript','sw.js':'text/javascript','style.css':'text/css','manifest.webmanifest':'application/manifest+json','icon.png':'image/png'}))
+const assets=new Map(Object.entries({'index.html':'text/html','app.js':'text/javascript','theme.js':'text/javascript','model.js':'text/javascript','catalog.js':'text/javascript','sw.js':'text/javascript','style.css':'text/css','manifest.webmanifest':'application/manifest+json','icon.png':'image/png'}))
 http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
