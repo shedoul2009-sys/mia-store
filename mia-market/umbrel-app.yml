@@ -2,10 +2,10 @@ manifestVersion: 1
 id: mia-market
 category: files
 name: Покупки
-version: "1.2.0"
+version: "1.3.0"
 tagline: Общий семейный список покупок
 description: >-
-  Список покупок с поиском, избранным и шаблонами.
+  Общий список покупок и отдельные списки для событий с поиском, избранным и шаблонами.
   Приватный навык Алисы для добавления продуктов и работа офлайн.
 developer: Mia Family
 website: https://umbrel.com

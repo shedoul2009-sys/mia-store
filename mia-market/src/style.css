@@ -71,3 +71,18 @@ label select{max-width:63%}
 .theme-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .theme-select button{font-size:13px;white-space:nowrap;padding:11px 2px;border-radius:12px;min-height:42px}
 .theme-select [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Additional lists share the compact shopping-list layout. */
+header h1{min-width:0;overflow-wrap:anywhere}
+#options,#close{flex:0 0 39px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px 4px 0;font-size:15px;font-weight:600;color:var(--muted)}
+#destination{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+.section-label{font-size:19px;font-weight:700;letter-spacing:-.4px;margin:26px 0 10px}
+.list-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 43px;height:43px;background:var(--soft);border-radius:14px;color:var(--ink)}
+.list-icon svg{width:24px;height:24px}
+.list-arrow{color:var(--muted);font-size:25px;font-weight:400;padding:0 8px}
+.list-actions{display:flex;gap:8px;margin:0 0 14px}
+.list-actions button{flex:1;min-height:44px;border:1px solid var(--edge);background:var(--card);padding:10px 6px;font-size:14px;font-weight:600}
+.new-list{min-height:48px;width:100%;border:1px dashed var(--outline);padding:12px;background:var(--soft);font-weight:600;margin:2px 0 12px}
+.list-menu{flex:0 0 44px;min-height:44px;padding:8px;color:var(--muted)}
+.list-caption{margin:-2px 2px 16px}
